@@ -2,10 +2,7 @@ import streamlit as st
 import torch
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
-# ==================================================
-# PAGE CONFIGURATION
-# ==================================================
-
+# Page Configuration
 st.set_page_config(
     page_title="Balochi Romanisation AI",
     page_icon="🌐",
@@ -14,47 +11,36 @@ st.set_page_config(
 
 MODEL_NAME = "noormb/Balochi_Romanisation_byt5"
 
-# ==================================================
-# CUSTOM CSS DESIGN
-# ==================================================
-
+# Custom Styling
 st.markdown("""
 <style>
-
-/* Main Background */
 .stApp {
     background: linear-gradient(135deg, #080d1b, #11152b, #17102e);
-    color: #ffffff;
-}
-
-header[data-testid="stHeader"] {
-    background: transparent;
+    color: white;
 }
 
 .block-container {
-    padding-top: 2rem;
     max-width: 1250px;
+    padding-top: 2rem;
 }
 
-/* Main Header */
 .hero {
     text-align: center;
     padding: 40px 15px;
-    border: 1px solid #34305b;
+    border: 1px solid #494078;
     border-radius: 22px;
-    background: linear-gradient(120deg, #171d3b, #28194b);
+    background: linear-gradient(120deg, #171d3b, #35205a);
     margin-bottom: 30px;
 }
 
 .hero h1 {
-    color: #ffffff;
-    font-size: 42px;
+    color: white;
+    font-size: 40px;
     font-weight: 800;
-    margin-bottom: 8px;
 }
 
 .hero p {
-    color: #c3c5df;
+    color: #d0c9e8;
     font-size: 16px;
 }
 
@@ -65,43 +51,33 @@ header[data-testid="stHeader"] {
     font-weight: bold;
 }
 
-/* Information Cards */
 .info-card {
     background: #171d33;
-    border: 1px solid #343b5c;
+    border: 1px solid #41466b;
     padding: 20px;
     border-radius: 14px;
     text-align: center;
-    transition: 0.3s;
-}
-
-.info-card:hover {
-    border-color: #a044ff;
-    transform: translateY(-3px);
 }
 
 .info-card h4 {
     color: #bba0ff;
-    margin-bottom: 8px;
 }
 
 .info-card p {
-    color: #ffffff;
+    color: white;
     font-size: 15px;
 }
 
-/* Input and Output Panels */
 .panel {
     background: #171d33;
-    border: 1px solid #343b5c;
+    border: 1px solid #41466b;
     border-radius: 16px;
-    padding: 20px;
+    padding: 18px;
     margin-bottom: 12px;
 }
 
 .panel h3 {
     color: #d7c5ff;
-    margin-top: 0;
 }
 
 .panel p {
@@ -109,11 +85,10 @@ header[data-testid="stHeader"] {
     font-size: 14px;
 }
 
-/* Text Areas */
 .stTextArea textarea {
     background-color: #10172a !important;
-    color: #ffffff !important;
-    border: 1px solid #41466b !important;
+    color: white !important;
+    border: 1px solid #555078 !important;
     border-radius: 12px !important;
     font-size: 16px !important;
     caret-color: #a044ff !important;
@@ -124,65 +99,41 @@ header[data-testid="stHeader"] {
     box-shadow: 0 0 0 1px #a044ff !important;
 }
 
-/* Buttons */
-.stButton button {
-    background: linear-gradient(90deg, #7447e8, #a044ff);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-weight: bold;
-    padding: 12px 25px;
-    transition: 0.3s;
-}
-
-.stButton button:hover {
-    background: linear-gradient(90deg, #8b5cf6, #bd65ff);
-    color: white;
-    border: none;
-}
-
-/* Download Button */
+.stButton button,
 .stDownloadButton button {
     background: linear-gradient(90deg, #7447e8, #a044ff);
     color: white;
     border: none;
     border-radius: 12px;
     font-weight: bold;
+    padding: 12px;
 }
 
+.stButton button:hover,
 .stDownloadButton button:hover {
+    background: linear-gradient(90deg, #8b5cf6, #bd65ff);
     color: white;
-    border: none;
 }
 
-/* Footer */
 .footer {
     text-align: center;
     color: #858ba9;
     padding: 30px 0 10px;
     font-size: 13px;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
 
-# ==================================================
-# LOAD HUGGING FACE MODEL
-# ==================================================
-
+# Load Hugging Face Model
 @st.cache_resource
 def load_model():
-
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
     )
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-
-    model = AutoModelForSeq2SeqLM.from_pretrained(
-        MODEL_NAME
-    )
+    model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME)
 
     model.to(device)
     model.eval()
@@ -190,36 +141,20 @@ def load_model():
     return tokenizer, model, device
 
 
-# ==================================================
-# HEADER SECTION
-# ==================================================
-
+# Header
 st.markdown("""
 <div class="hero">
-
-    <div class="tag">
-        LANGUAGE TECHNOLOGY • AI POWERED
-    </div>
-
+    <div class="tag">LANGUAGE TECHNOLOGY • AI POWERED</div>
     <h1>🌐 BALOCHI ROMANISATION AI</h1>
-
-    <p>
-        Transform Balochi Arabic Script into Roman Balochi
-        with Artificial Intelligence.
-    </p>
-
+    <p>Transform Balochi Arabic Script into Roman Balochi with Artificial Intelligence.</p>
 </div>
 """, unsafe_allow_html=True)
 
 
-# ==================================================
-# MODEL INFORMATION
-# ==================================================
-
+# Model Information
 col1, col2, col3 = st.columns(3)
 
 with col1:
-
     st.markdown("""
     <div class="info-card">
         <h4>AI MODEL</h4>
@@ -228,7 +163,6 @@ with col1:
     """, unsafe_allow_html=True)
 
 with col2:
-
     st.markdown("""
     <div class="info-card">
         <h4>LANGUAGE</h4>
@@ -237,7 +171,6 @@ with col2:
     """, unsafe_allow_html=True)
 
 with col3:
-
     st.markdown("""
     <div class="info-card">
         <h4>CONVERSION</h4>
@@ -246,24 +179,15 @@ with col3:
     """, unsafe_allow_html=True)
 
 
-st.write("")
-st.write("")
-
-
-# ==================================================
-# INPUT AND OUTPUT SECTION
-# ==================================================
-
-left, right = st.columns(2, gap="large")
-
-
-# Initialize output
+# Initialize Output
 if "roman_result" not in st.session_state:
     st.session_state.roman_result = ""
 
 
-with left:
+# Input and Output Panels
+left, right = st.columns(2, gap="large")
 
+with left:
     st.markdown("""
     <div class="panel">
         <h3>📝 Arabic Balochi Input</h3>
@@ -275,15 +199,10 @@ with left:
         "Input Text",
         placeholder="Enter Balochi text here...",
         height=230,
-        label_visibility="collapsed",
-        key="input_text"
+        label_visibility="collapsed"
     )
 
-    st.caption("Enter the text you want to convert.")
-
-
 with right:
-
     st.markdown("""
     <div class="panel">
         <h3>✨ Roman Balochi Output</h3>
@@ -299,39 +218,25 @@ with right:
         label_visibility="collapsed"
     )
 
-    st.caption("Your AI-generated Roman Balochi result.")
 
-
-# ==================================================
-# TRANSLATION BUTTON
-# ==================================================
-
+# Translation Button
 st.write("")
 
-button_col1, button_col2, button_col3 = st.columns([1, 2, 1])
+col1, col2, col3 = st.columns([1, 2, 1])
 
-with button_col2:
-
+with col2:
     translate = st.button(
-        "✨  TRANSLATE TEXT",
+        "✨ TRANSLATE TEXT",
         use_container_width=True
     )
 
-
 if translate:
-
     if not input_text.strip():
-
-        st.warning(
-            "Please enter Balochi text before translating."
-        )
+        st.warning("Please enter Balochi text before translating.")
 
     else:
-
         try:
-
             with st.spinner("AI is processing your text..."):
-
                 tokenizer, model, device = load_model()
 
                 inputs = tokenizer(
@@ -342,7 +247,6 @@ if translate:
                 ).to(device)
 
                 with torch.inference_mode():
-
                     outputs = model.generate(
                         **inputs,
                         max_new_tokens=128,
@@ -350,35 +254,22 @@ if translate:
                         early_stopping=True
                     )
 
-                result = tokenizer.decode(
+                st.session_state.roman_result = tokenizer.decode(
                     outputs[0],
                     skip_special_tokens=True
                 )
 
-                st.session_state.roman_result = result
-
-            st.success(
-                "Romanisation completed successfully!"
-            )
-
+            st.success("Romanisation completed successfully!")
             st.rerun()
 
         except Exception as e:
-
-            st.error(
-                f"An error occurred: {e}"
-            )
+            st.error(f"An error occurred: {e}")
 
 
-# ==================================================
-# DOWNLOAD RESULT
-# ==================================================
-
+# Download Result
 if st.session_state.roman_result:
-
     st.write("")
-
-    st.markdown("### 📄 Export Your Result")
+    st.markdown("### Download Your Result")
 
     st.download_button(
         label="⬇️ DOWNLOAD ROMAN BALOCHI TEXT",
@@ -389,20 +280,10 @@ if st.session_state.roman_result:
     )
 
 
-# ==================================================
-# FOOTER
-# ==================================================
-
+# Footer
 st.markdown("""
 <div class="footer">
-
-    <p>
-        Powered by ByT5-Small | Balochi Romanisation AI
-    </p>
-
-    <p>
-        AI Research & Language Technology Project
-    </p>
-
+    <p>Powered by ByT5-Small | Balochi Romanisation AI</p>
+    <p>AI Research & Language Technology Project</p>
 </div>
 """, unsafe_allow_html=True)
