@@ -45,6 +45,13 @@ st.markdown("""
         margin-top: 20px;
     }
 
+    .result-title {
+        color: #ffffff !important;
+        font-size: 21px;
+        font-weight: 650;
+        margin-top: 20px;
+    }
+
     .stTextArea textarea {
         background: #ffffff !important;
         color: #000000 !important;
@@ -60,9 +67,11 @@ st.markdown("""
         -webkit-text-fill-color: #777777 !important;
     }
 
+    /* Romanise Text Button */
     .stButton button {
         background: #1f3a5f !important;
-        color: white !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
         border: none !important;
         border-radius: 9px !important;
         height: 46px;
@@ -72,6 +81,8 @@ st.markdown("""
 
     .stButton button:hover {
         background: #294d78 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
     }
 
     .footer {
@@ -247,7 +258,7 @@ if st.session_state.roman_result:
     st.divider()
 
     st.markdown(
-        '<p class="section-title">Roman Balochi Result</p>',
+        '<p class="result-title">Roman Balochi Result</p>',
         unsafe_allow_html=True
     )
 
@@ -256,7 +267,6 @@ if st.session_state.roman_result:
     if "roman_output" not in st.session_state:
         st.session_state.roman_output = st.session_state.roman_result
 
-    # Keep output synchronized with each new conversion
     if st.session_state.get("last_result") != st.session_state.roman_result:
         st.session_state.roman_output = st.session_state.roman_result
         st.session_state.last_result = st.session_state.roman_result
