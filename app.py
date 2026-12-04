@@ -15,27 +15,27 @@ MODEL_NAME = "noormb/Balochi_Romanisation_byt5"
 st.markdown("""
 <style>
 .stApp {
-    background: linear-gradient(135deg, #080d1b, #11152b, #17102e);
+    background: linear-gradient(135deg, #080d1b, #15132e);
     color: white;
 }
 
 .block-container {
-    max-width: 1250px;
+    max-width: 1100px;
     padding-top: 2rem;
 }
 
 .hero {
     text-align: center;
-    padding: 40px 15px;
-    border: 1px solid #494078;
-    border-radius: 22px;
+    padding: 35px 15px;
+    border-radius: 18px;
     background: linear-gradient(120deg, #171d3b, #35205a);
-    margin-bottom: 30px;
+    border: 1px solid #51417a;
+    margin-bottom: 25px;
 }
 
 .hero h1 {
     color: white;
-    font-size: 40px;
+    font-size: 38px;
     font-weight: 800;
 }
 
@@ -46,43 +46,27 @@ st.markdown("""
 
 .tag {
     color: #c4a5ff;
-    letter-spacing: 3px;
     font-size: 12px;
+    letter-spacing: 3px;
     font-weight: bold;
 }
 
 .info-card {
     background: #171d33;
     border: 1px solid #41466b;
-    padding: 20px;
-    border-radius: 14px;
+    border-radius: 12px;
+    padding: 15px;
     text-align: center;
 }
 
 .info-card h4 {
     color: #bba0ff;
+    margin-bottom: 5px;
 }
 
 .info-card p {
     color: white;
-    font-size: 15px;
-}
-
-.panel {
-    background: #171d33;
-    border: 1px solid #41466b;
-    border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 12px;
-}
-
-.panel h3 {
-    color: #d7c5ff;
-}
-
-.panel p {
-    color: #aeb5d0;
-    font-size: 14px;
+    margin: 0;
 }
 
 .stTextArea textarea {
@@ -90,7 +74,7 @@ st.markdown("""
     color: white !important;
     border: 1px solid #555078 !important;
     border-radius: 12px !important;
-    font-size: 16px !important;
+    font-size: 17px !important;
     caret-color: #a044ff !important;
 }
 
@@ -99,20 +83,40 @@ st.markdown("""
     box-shadow: 0 0 0 1px #a044ff !important;
 }
 
-.stButton button,
-.stDownloadButton button {
+.stButton button {
     background: linear-gradient(90deg, #7447e8, #a044ff);
     color: white;
     border: none;
     border-radius: 12px;
     font-weight: bold;
-    padding: 12px;
+    padding: 13px;
 }
 
-.stButton button:hover,
-.stDownloadButton button:hover {
+.stButton button:hover {
     background: linear-gradient(90deg, #8b5cf6, #bd65ff);
     color: white;
+}
+
+.result-box {
+    background: #171d33;
+    border: 1px solid #8054cf;
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.result-title {
+    color: #c4a5ff;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.result-text {
+    color: white;
+    font-size: 19px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 .footer {
@@ -125,7 +129,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# Load Hugging Face Model
+# Load AI Model
 @st.cache_resource
 def load_model():
     device = torch.device(
@@ -144,9 +148,9 @@ def load_model():
 # Header
 st.markdown("""
 <div class="hero">
-    <div class="tag">LANGUAGE TECHNOLOGY • AI POWERED</div>
+    <div class="tag">AI POWERED LANGUAGE TECHNOLOGY</div>
     <h1>🌐 BALOCHI ROMANISATION AI</h1>
-    <p>Transform Balochi Arabic Script into Roman Balochi with Artificial Intelligence.</p>
+    <p>Convert Balochi Arabic Script into Roman Balochi instantly.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -173,70 +177,48 @@ with col2:
 with col3:
     st.markdown("""
     <div class="info-card">
-        <h4>CONVERSION</h4>
-        <p>Arabic Script → Roman Script</p>
+        <h4>TASK</h4>
+        <p>Arabic to Roman</p>
     </div>
     """, unsafe_allow_html=True)
 
 
-# Initialize Output
+st.write("")
+st.write("")
+
+
+# Input Section
+st.markdown("### 📝 Enter Balochi Text")
+
+input_text = st.text_area(
+    "Balochi Input",
+    placeholder="Type or paste Balochi text here...",
+    height=180,
+    label_visibility="collapsed"
+)
+
+
+# Translate Button
+translate = st.button(
+    "✨ Translate Text",
+    use_container_width=True
+)
+
+
+# Output Section
 if "roman_result" not in st.session_state:
     st.session_state.roman_result = ""
 
-
-# Input and Output Panels
-left, right = st.columns(2, gap="large")
-
-with left:
-    st.markdown("""
-    <div class="panel">
-        <h3>📝 Arabic Balochi Input</h3>
-        <p>Enter your Balochi text in Arabic script.</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    input_text = st.text_area(
-        "Input Text",
-        placeholder="Enter Balochi text here...",
-        height=230,
-        label_visibility="collapsed"
-    )
-
-with right:
-    st.markdown("""
-    <div class="panel">
-        <h3>✨ Roman Balochi Output</h3>
-        <p>Your converted text will appear here.</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.text_area(
-        "Output Text",
-        value=st.session_state.roman_result,
-        height=230,
-        disabled=True,
-        label_visibility="collapsed"
-    )
-
-
-# Translation Button
-st.write("")
-
-col1, col2, col3 = st.columns([1, 2, 1])
-
-with col2:
-    translate = st.button(
-        "✨ TRANSLATE TEXT",
-        use_container_width=True
-    )
-
 if translate:
+
     if not input_text.strip():
-        st.warning("Please enter Balochi text before translating.")
+        st.warning("Please enter Balochi text first.")
+        st.session_state.roman_result = ""
 
     else:
         try:
-            with st.spinner("AI is processing your text..."):
+            with st.spinner("Translating your text..."):
+
                 tokenizer, model, device = load_model()
 
                 inputs = tokenizer(
@@ -259,31 +241,33 @@ if translate:
                     skip_special_tokens=True
                 )
 
-            st.success("Romanisation completed successfully!")
-            st.rerun()
-
         except Exception as e:
-            st.error(f"An error occurred: {e}")
+            st.session_state.roman_result = ""
+            st.error(f"Translation failed: {e}")
 
 
-# Download Result
+# Display Translation
 if st.session_state.roman_result:
-    st.write("")
-    st.markdown("### Download Your Result")
 
-    st.download_button(
-        label="⬇️ DOWNLOAD ROMAN BALOCHI TEXT",
-        data=st.session_state.roman_result,
-        file_name="roman_balochi.txt",
-        mime="text/plain",
-        use_container_width=True
+    st.markdown("""
+    <div class="result-box">
+        <div class="result-title">✨ Roman Balochi Result</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.text_area(
+        "Roman Balochi Output",
+        value=st.session_state.roman_result,
+        height=150,
+        disabled=True,
+        label_visibility="collapsed"
     )
 
 
 # Footer
 st.markdown("""
 <div class="footer">
-    <p>Powered by ByT5-Small | Balochi Romanisation AI</p>
+    <p>Balochi Romanisation AI | Powered by ByT5-Small</p>
     <p>AI Research & Language Technology Project</p>
 </div>
 """, unsafe_allow_html=True)
