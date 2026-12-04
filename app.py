@@ -2,127 +2,98 @@ import streamlit as st
 import torch
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
+# Page Configuration
 st.set_page_config(
-    page_title="Balochi Romanisation System",
-    layout="wide",
+    page_title="Balochi Romanisation",
+    page_icon=None,
+    layout="centered",
     initial_sidebar_state="collapsed"
 )
 
 MODEL_NAME = "noormb/Balochi_Romanisation_byt5"
 
-
-# Professional Styling
+# White Professional Design
 st.markdown("""
 <style>
-.stApp {
-    background-color: #f5f7fb;
-    color: #172033;
-}
+    .stApp {
+        background-color: #ffffff;
+    }
 
-.block-container {
-    max-width: 1050px;
-    padding-top: 2rem;
-}
+    header {
+        background-color: #ffffff !important;
+    }
 
-.header {
-    background: #14213d;
-    padding: 35px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-}
+    h1, h2, h3, p, label {
+        color: #111111 !important;
+    }
 
-.header-title {
-    color: white;
-    font-size: 34px;
-    font-weight: 700;
-    margin: 0;
-}
+    .main-title {
+        color: #000000 !important;
+        font-size: 38px;
+        font-weight: 750;
+        text-align: center;
+        margin-top: 15px;
+        margin-bottom: 8px;
+    }
 
-.header-description {
-    color: #d1d9e8;
-    font-size: 15px;
-    margin-top: 12px;
-}
+    .subtitle {
+        color: #444444 !important;
+        text-align: center;
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
 
-.info-card {
-    background: white;
-    border: 1px solid #e1e6ef;
-    border-radius: 10px;
-    padding: 17px;
-    text-align: center;
-}
+    .section-title {
+        color: #000000 !important;
+        font-size: 21px;
+        font-weight: 650;
+        margin-top: 20px;
+        margin-bottom: 8px;
+    }
 
-.info-label {
-    color: #77839a;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
+    .stTextArea textarea {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        caret-color: #000000 !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 10px !important;
+        font-size: 17px !important;
+    }
 
-.info-value {
-    color: #172b4d;
-    font-size: 16px;
-    font-weight: 600;
-    margin-top: 7px;
-}
+    .stTextArea textarea::placeholder {
+        color: #777777 !important;
+        -webkit-text-fill-color: #777777 !important;
+    }
 
-.section-title {
-    color: #172b4d;
-    font-size: 19px;
-    font-weight: 700;
-    margin-bottom: 5px;
-}
+    .stButton button {
+        background-color: #1f3a5f !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 9px !important;
+        height: 48px;
+        font-size: 17px;
+        font-weight: 600;
+        width: 100%;
+    }
 
-.section-description {
-    color: #748096;
-    font-size: 13px;
-    margin-bottom: 15px;
-}
+    .stButton button:hover {
+        background-color: #294d78 !important;
+        color: #ffffff !important;
+    }
 
-.stTextArea textarea {
-    background-color: white !important;
-    color: black !important;
-    -webkit-text-fill-color: black !important;
-    caret-color: black !important;
-    border: 1px solid #d5dce8 !important;
-    border-radius: 9px !important;
-    font-size: 17px !important;
-    padding: 14px !important;
-}
+    .footer {
+        text-align: center;
+        color: #666666 !important;
+        font-size: 13px;
+        margin-top: 35px;
+        padding: 15px;
+        border-top: 1px solid #eeeeee;
+    }
 
-.stTextArea textarea:focus {
-    border: 1px solid #536dfe !important;
-    box-shadow: 0 0 0 1px #536dfe !important;
-}
-
-.stTextArea textarea::placeholder {
-    color: #8993a5 !important;
-    -webkit-text-fill-color: #8993a5 !important;
-}
-
-.stButton button {
-    background: #263e70;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 13px;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.stButton button:hover {
-    background: #36558f;
-    color: white;
-}
-
-.footer {
-    border-top: 1px solid #e0e5ed;
-    text-align: center;
-    padding-top: 18px;
-    margin-top: 40px;
-    color: #8993a5;
-    font-size: 12px;
-}
+    [data-testid="stAlert"] {
+        color: #111111 !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -135,6 +106,7 @@ def load_model():
     )
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+
     model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME)
 
     model.to(device)
@@ -143,59 +115,30 @@ def load_model():
     return tokenizer, model, device
 
 
-# Header
-st.markdown("""
-<div class="header">
-    <h1 class="header-title">Balochi Romanisation System</h1>
-    <p class="header-description">
-        Convert Balochi Arabic script into Roman Balochi
-        with an advanced language model.
-    </p>
-</div>
-""", unsafe_allow_html=True)
+# Main Heading
+st.markdown(
+    '<h1 class="main-title">Balochi Romanisation System</h1>',
+    unsafe_allow_html=True
+)
 
+st.markdown(
+    '<p class="subtitle">Convert Balochi Arabic script into Roman Balochi.</p>',
+    unsafe_allow_html=True
+)
 
-# Model Information
-col1, col2, col3 = st.columns(3)
-
-with col1:
-    st.markdown("""
-    <div class="info-card">
-        <div class="info-label">MODEL</div>
-        <div class="info-value">ByT5-Small</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with col2:
-    st.markdown("""
-    <div class="info-card">
-        <div class="info-label">SOURCE</div>
-        <div class="info-value">Balochi Arabic Script</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with col3:
-    st.markdown("""
-    <div class="info-card">
-        <div class="info-label">TARGET</div>
-        <div class="info-value">Roman Balochi</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-
-st.write("")
+st.divider()
 
 
 # Input Section
-st.markdown("""
-<div class="section-title">Balochi Source Text</div>
-<div class="section-description">
-    Enter or paste your Balochi text in Arabic script.
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    '<p class="section-title">Balochi Source Text</p>',
+    unsafe_allow_html=True
+)
+
+st.caption("Enter or paste your Balochi text in Arabic script.")
 
 input_text = st.text_area(
-    "Balochi Source Text",
+    "Source",
     placeholder="Type or paste Balochi text here...",
     height=150,
     label_visibility="collapsed",
@@ -203,23 +146,22 @@ input_text = st.text_area(
 )
 
 
-# Translation
-if "roman_result" not in st.session_state:
-    st.session_state.roman_result = ""
+# Initialize Output
+if "roman_output" not in st.session_state:
+    st.session_state.roman_output = ""
 
-translate = st.button(
-    "Romanise Text",
-    use_container_width=True
-)
 
-if translate:
+# Translation Button
+if st.button("Romanise Text", use_container_width=True):
+
     if not input_text.strip():
-        st.session_state.roman_result = ""
+        st.session_state.roman_output = ""
         st.warning("Please enter Balochi text first.")
 
     else:
         try:
-            with st.spinner("Romanising your text..."):
+            with st.spinner("Loading model and translating text..."):
+
                 tokenizer, model, device = load_model()
 
                 inputs = tokenizer(
@@ -237,40 +179,41 @@ if translate:
                         early_stopping=True
                     )
 
-                st.session_state.roman_result = tokenizer.decode(
+                result = tokenizer.decode(
                     outputs[0],
                     skip_special_tokens=True
                 )
 
+                st.session_state.roman_output = result
+
         except Exception as error:
-            st.session_state.roman_result = ""
             st.error(f"Translation failed: {error}")
 
 
 # Output Section
-if st.session_state.roman_result:
-    st.write("")
+if st.session_state.roman_output:
 
-    st.markdown("""
-    <div class="section-title">Roman Balochi Result</div>
-    <div class="section-description">
-        Your converted text is ready.
-    </div>
-    """, unsafe_allow_html=True)
+    st.divider()
+
+    st.markdown(
+        '<p class="section-title">Roman Balochi Result</p>',
+        unsafe_allow_html=True
+    )
+
+    st.caption("Your converted text is ready.")
 
     st.text_area(
-        "Roman Balochi Result",
-        value=st.session_state.roman_result,
+        "Result",
         height=150,
-        disabled=False,
-        label_visibility="collapsed",
-        key="roman_output"
+        key="roman_output",
+        label_visibility="collapsed"
     )
 
 
 # Footer
 st.markdown("""
 <div class="footer">
-    <p>Balochi Romanisation System | Powered by Fine-Tuned ByT5-Small</p>
+    Balochi Romanisation System<br>
+    Powered by Fine-Tuned ByT5-Small
 </div>
 """, unsafe_allow_html=True)
